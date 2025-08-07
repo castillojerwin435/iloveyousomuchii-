@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>TOWWY NA</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+      height: 100vh;
+      background: linear-gradient(135deg, #a8e6cf, #d1c4e9);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .card {
+      background-color: white;
+      padding: 30px 40px;
+      border-radius: 20px;
+      box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
+      max-width: 600px;
+      text-align: center;
+      position: relative;
+    }
+
+    .heart {
+      font-size: 80px;
+      color: #9c27b0;
+      animation: beat 1s infinite;
+    }
+
+    @keyframes beat {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.2); }
+    }
+
+    h1 {
+      color: #388e3c;
+      margin: 20px 0 10px;
+    }
+
+    p {
+      color: #4a148c;
+      font-size: 18px;
+      line-height: 1.6;
+      margin-bottom: 15px;
+    }
+
+    .buttons {
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+      position: relative;
+    }
+
+    button {
+      background-color: #388e3c;
+      color: white;
+      border: none;
+      padding: 12px 24px;
+      border-radius: 30px;
+      font-size: 16px;
+      cursor: pointer;
+      transition: background 0.3s ease;
+    }
+
+    button:hover {
+      background-color: #2e7d32;
+    }
+
+    #noBtn {
+      background-color: #8e24aa;
+      position: absolute;
+      transition: all 0.3s ease;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="card">
+    <div class="heart">💜</div>
+    <h1>SORRY MISIS KO</h1>
+    <p>
+      Hiii misis ko i kow you feel na wala kang nagagwang kung ano pra sakin but huhuh im thankfully na you do your best para dun but wag mo sanang isipin na wala kang naggawa or wala manlng appriciation galing sakin po meron po 
+    </p>
+    <p>
+      sorry you feel useless but nd po huhuhuh inaamin ko asakin ung prob misis ko kasi sobrang demanding  ko misis ko pero kahit ganun ako misis ko never ever kita papalitan misis ko huhuhuhuh wag mo ko iwanan misis ko huh wag nmn po 
+    </p>
+    <p>
+      sorry misis ko huuhuhu na demanding akong tao pero wag mong ispin na wala pong nagawang tama or soething k sakin meron po madami huhuhuhuhuh asakin ung prob wala sayo po pro sna misis ko wag mong kwann pleasee huhuhu ayaw kong mawala ka sakin po huhuhu  💚💜
+    </p>
+    <div class="buttons">
+      <button onclick="sayYes()">Yes 💚</button>
+      <button id="noBtn" onmouseover="moveNoBtn()" ontouchstart="moveNoBtn()">No 💜</button>
+    </div>
+  </div>
+
+  <script>
+    function sayYes() {
+      alert("Yay! Thank you for forgiving me 💜💚\nI love you so much!");
+    }
+
+    function moveNoBtn() {
+      const noBtn = document.getElementById("noBtn");
+      const card = document.querySelector(".card");
+      const maxX = card.offsetWidth - noBtn.offsetWidth;
+      const maxY = card.offsetHeight - noBtn.offsetHeight;
+
+      const randomX = Math.floor(Math.random() * maxX);
+      const randomY = Math.floor(Math.random() * maxY);
+
+      noBtn.style.left = `${randomX}px`;
+      noBtn.style.top = `${randomY}px`;
+      noBtn.textContent = "Ayaw 😜";
+    }
+  </script>
+
+</body>
+</html>
